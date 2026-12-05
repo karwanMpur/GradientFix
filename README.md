@@ -14,11 +14,22 @@ Screenshots won't show the effect, so take the photos with a phone. -->
 
 GradientFix places an invisible, click-through layer over your screen. The layer slightly darkens the brighter part (the bottom by default), fading smoothly into the dimmer part, so both end up the same brightness. You set how strong it is while looking at a plain white or gray test pattern.
 
+## Features
+
+- **Live adjustment** with a full-screen white/gray test pattern that marks where the fade begins
+- **Quick panel**: click the tray icon to turn it on/off and change the strength
+- **Any edge**: darken the bottom, top, left or right, whichever is brighter on your screen
+- **Follows screen rotation**: keeps matching the physical panel when you rotate the screen or use tablet mode, and remembers a setting for each rotation
+- **Stays out of screenshots and screen sharing** (can be turned off)
+- **Recovers by itself** after sleep, docking, or resolution and scaling changes, and if Explorer restarts
+- **Brightness slider** to make up for the darkening
+- **Ctrl+Alt+G** hotkey, auto-start at sign-in, smooth dithered gradient with no visible bands
+
 ## Be aware
 
 - **It's a workaround, not a hardware fix.** It can only *darken* the brighter part. It can't brighten the dim part, so the screen gets a little dimmer overall. Raise the brightness to make up for it (there's a slider for that in the settings).
-- **It doesn't show in screenshots or screen recordings**, because it's a layer on top of the display.
 - **It doesn't appear over exclusive full-screen games**, and it works on one display at a time.
+- Hiding from screenshots needs Windows 10 version 2004 or newer. On older versions the gradient shows in screenshots.
 - **If the difference keeps getting worse**, the backlight may be failing. A screen repair is the only real fix then.
 
 ## Requirements
@@ -42,7 +53,7 @@ No administrator rights are needed.
 
 ## Use
 
-1. Find the GradientFix icon in the **tray near the clock** (click the **^** arrow if you don't see it). Double-click it to open the settings.
+1. Find the GradientFix icon in the **tray near the clock** (click the **^** arrow if you don't see it). **Click** it for quick controls, or **right-click → Settings** for everything.
 2. Click **Test pattern**. The screen turns plain white.
    - **Up / Down arrows**: darken more or less
    - **Left / Right arrows**: move where the fade starts
@@ -56,12 +67,13 @@ No administrator rights are needed.
 
 | Setting | What it does |
 |---|---|
-| How much to darken | How dark the brighter edge becomes (0–60%) |
+| Brighter edge | Which edge of the screen is too bright. Saved separately for each screen rotation |
+| How much to darken | How dark the brighter edge becomes (0–80%) |
 | Fade starts at | Where the darkening begins, measured from the dim edge |
 | Fade shape | Left = gradual fade; right = darkening stays near the edge (keeps the middle brighter) |
 | Screen brightness | Your laptop's normal brightness, to make up for the darkening |
 | Display | Which screen to apply it to (it picks the Surface screen automatically) |
-| Darken the top instead | For screens where the *top* is the brighter part |
+| Keep it out of screenshots | Screenshots, recordings and screen sharing show your screen without the gradient |
 | Start automatically | Start when you sign in to Windows |
 
 Settings are saved in `%APPDATA%\GradientFix\settings.txt`.
@@ -82,7 +94,10 @@ The whole app is one readable file, [`GradientFix.cs`](GradientFix.cs). It doesn
 Probably. Nothing in it is Surface-specific except picking the 3:2 Surface screen by default. Choose your display in the settings.
 
 **Does it use a lot of battery?**
-No. It draws one static image and only redraws when you change a setting.
+No. It draws one static image and only redraws when you change a setting or the screen layout changes.
+
+**I rotated the screen and the wrong edge is darkened.**
+Open the settings while the screen is rotated and pick the correct **Brighter edge**. It's remembered for that rotation.
 
 ## Files
 
